@@ -113,15 +113,15 @@
   \ifthenelse{\equal{\insertframenumber}{\string 0}}{}{% author, title, and slide number
     \par\vspace*{-3.333\metropolis@frametitle@padding}
     \leavevmode\hbox{%
-      \begin{beamercolorbox}[wd=.33333\paperwidth,ht=2.8ex,dp=1.4ex,left]{author in head/foot}%
+      \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.8ex,dp=1.4ex,left]{author in head/foot}%
         \hspace{18pt}%
         \usebeamerfont{author in head/foot}\insertshortauthor
       \end{beamercolorbox}%
-      \begin{beamercolorbox}[wd=.33334\paperwidth,ht=2.8ex,dp=1.4ex,center]{author in head/foot}%
+      \begin{beamercolorbox}[wd=.6\paperwidth,ht=2.8ex,dp=1.4ex,center]{author in head/foot}%
         \usebeamerfont{author in head/foot}\insertshorttitle
       \end{beamercolorbox}%
-      \begin{beamercolorbox}[wd=.33333\paperwidth,ht=2.8ex,dp=1.4ex,right]{author in head/foot}%
-        \usebeamerfont{author in head/foot}\insertframenumber%
+      \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.8ex,dp=1.4ex,right]{author in head/foot}%
+        \usebeamerfont{author in head/foot}arXiv:2610.10351\quad\insertframenumber%
         \hspace{18pt}
       \end{beamercolorbox}%
     }%

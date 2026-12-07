@@ -41,15 +41,36 @@
     \draw[-{Stealth[length=3pt]}] (0,-0.2) -- ++(55:0.4);
   \end{scope}}
 
-\title[Do you really need to measure that gradient?]{Do you really need to measure that gradient?}
-\subtitle{Measurement-Efficient Differentiable Quantum Architecture Search for Combinatorial Optimization}
+\title[Measurement-Efficient Differentiable Quantum Architecture Search for Combinatorial Optimization]{Measurement-Efficient Differentiable Quantum Architecture Search for Combinatorial Optimization}
 \author[Theißinger, Gerlach, Bauckhage]{Lukas Theißinger \quad Thore Gerlach \quad Christian Bauckhage}
-\date{Univ.\ Bonn \textperiodcentered\ ESA \textperiodcentered\ Lamarr Institute \quad QAI 2026, Nottingham}
+\date{Uni Bonn \textperiodcentered\ ESA \textperiodcentered\ Lamarr Institute \quad QAI 2026, Nottingham}
 
 \begin{document}
 
 % ---------------------------------------------------------------- 0 title
-\maketitleframe
+% custom title frame: paper title big, no question, no partner-logo band
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[overlay, remember picture]
+    \node at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{img/standout-background.pdf}};
+    \begin{scope}
+      \clip ([xshift=0.64\paperwidth,yshift=-0.02\paperheight]current page.north west) rectangle ([xshift=-0.02\paperwidth,yshift=-0.29\paperheight]current page.north east);
+      \node at (current page.center) {\includegraphics[width=\paperwidth]{img/title-background.pdf}};
+    \end{scope}
+    \node[anchor=north, inner sep=0pt] (qr) at ([xshift=-0.165\paperwidth,yshift=-0.34\paperheight]current page.north east)
+      {\colorbox{white}{\qrcode[height=3.0cm]{https://github.com/Newida/ME-DQAS}}};
+    \node[anchor=north, font=\footnotesize\bfseries, text=aqua, inner sep=0pt] at ([yshift=-4pt]qr.south)
+      {github.com/Newida/ME-DQAS};
+  \end{tikzpicture}%
+  \vspace*{9mm}
+
+  \begin{minipage}{0.74\textwidth}\raggedright
+    {\fontsize{25}{30}\selectfont\bfseries\color{white} Measurement-Efficient Differentiable Quantum Architecture Search for Combinatorial Optimization\par}
+  \end{minipage}
+
+  \vspace{9mm}
+  {\large\bfseries\color{white} Lukas Theißinger \quad Thore Gerlach \quad Christian Bauckhage}\\[5pt]
+  {\normalsize\color{white} Uni Bonn \textperiodcentered\ ESA \textperiodcentered\ Lamarr Institute \quad QAI 2026, Nottingham}
+\end{frame}
 \note{
 [0:00, 20 s; 15 min talk + 5 min Q\&A] Hi everyone—2pm on the last day, I promise no 20-line proofs, just a quick receipt audit of where quantum shots actually go when training variational circuits, and an exact way to cut about 40\% of them before touching hardware.
 }
@@ -241,7 +262,7 @@ beat that cost classically? And finally, where does this happen at scale in quan
 
       % Left: boxed commutator formula
       \node[draw=me!85, fill=me!6, rounded corners=4pt, line width=1pt,
-            inner xsep=11pt, inner ysep=4.5pt] (cbox) at (-2.55, 0.25) {%
+            inner xsep=11pt, inner ysep=4.5pt] (cbox) at (0, 0.25) {%
         {\large $\displaystyle \frac{\partial F}{\partial\theta_j} = \frac{i}{2}\,\Big\langle\,\big[\,V,\; U_{>j}^\dagger H_f\, U_{>j}\,\big]\,\Big\rangle$}%
       };
       \node[anchor=south east, font=\scriptsize, text=gray, inner sep=1pt] at ([yshift=1.5pt]cbox.north east)
@@ -249,17 +270,6 @@ beat that cost classically? And finally, where does this happen at scale in quan
       \node[font=\scriptsize, text=softgray, below=2pt of cbox]
         {$V \in \{X, Y, Z\}$: Pauli generator of gate $j$};
 
-      % Right: compact schematic defining gate j and suffix U_{>j}
-      \begin{scope}[shift={(1.75, 0.25)}, scale=0.72, transform shape]
-        \draw[wire] (-0.25,0) -- (5.55,0);
-        \node[hl] (gj) at (0.85,0) {$R_V(\theta_j)$};
-        \node[below=1.5pt of gj, font=\scriptsize\bfseries, text=me] {gate $j$};
-        \draw[decorate,decoration={brace,amplitude=5pt}] (1.75,0.52) -- (5.25,0.52)
-          node[midway,above=4pt,font=\footnotesize]{suffix $U_{>j}$, then $H_f$};
-        \node[gate] at (2.55,0) {$\cdots$};
-        \node[gate] at (3.85,0) {$\cdots$};
-        \meter{(5.85,0)}
-      \end{scope}
     \end{tikzpicture}%
   }
 \end{frame}
@@ -273,15 +283,12 @@ beat that cost classically? And finally, where does this happen at scale in quan
 % ---------------------------------------------------------------- 4 diagonal cost Hamiltonian H_f & preview of 2 rules
 \begin{frame}{The cost Hamiltonian $H_f$}
   \centering
-  \vspace{-2.5mm}
-  {\normalsize Many real-world tasks (logistics, scheduling) reduce to \textbf{combinatorial optimization}\\
-  problems like \textbf{MaxCut} and \textbf{3-SAT} — with a special \textbf{diagonal} cost Hamiltonian $H_f$.}\\[2pt]
-  {\small \refs{Lucas 2014; Glover et al.\ 2019; Abbas et al.\ 2024}}
-
-  \vspace{2.5mm}
-  \begin{tikzpicture}
-    \node[draw=navy!75, fill=navy!4, rounded corners=4pt, line width=1pt,
-          inner xsep=12pt, inner ysep=4.5pt] {%
+  \vspace{-3.5mm}
+  {\small Combinatorial optimization (MaxCut, 3-SAT, scheduling) has a \textbf{diagonal} cost Hamiltonian}\\[-1pt]
+  \refs{Lucas 2014; Glover+ 2019; Abbas+ 2024}\\[1pt]
+  \begin{tikzpicture}[scale=0.78, transform shape]
+    \node[draw=navy!45, fill=navy!3, rounded corners=4pt, line width=0.8pt,
+          inner xsep=10pt, inner ysep=3pt] {%
       $\displaystyle
         H_f =
         {\renewcommand{\arraystretch}{0.80}
@@ -293,23 +300,30 @@ beat that cost classically? And finally, where does this happen at scale in quan
         = \sum_{\ell} h_\ell P_\ell, \qquad P_\ell \in \{I, Z\}^{\otimes n}
       $%
     };
-  \end{tikzpicture}\\[2pt]
-  {\small Diagonal in the computational basis (pure Pauli-$Z$ terms, zero off-diagonal).}
+  \end{tikzpicture}\\[1pt]
+  {\scriptsize\color{softgray} only Pauli-$Z$ terms, zero off-diagonal}
 
-  \vspace{2.5mm}
+  \vspace{0mm}
   \pause
-  {\normalsize In this case, it is worth asking what happens to the gradients.\\[-1pt]
-  We now derive \textbf{2 exact rules} that significantly cut measurements vs.\ naive parameter-shift:}\\[4pt]
+  {\large This structure gives \textbf{2 exact rules} that cut gradient measurements:}\\[1pt]
   \begin{tikzpicture}[
-      pill/.style={draw, rounded corners=4pt, line width=1pt, inner xsep=11pt, inner ysep=3.5pt, font=\small, align=center}]
-    \node[pill, draw=zero, fill=zero!10] (r1) {\textbf{Rule 1:\ Commuting suffix} \;$\Rightarrow$\; \textbf{0 or 1 circuit}};
-    \node[pill, draw=me, fill=me!10, right=0.65cm of r1] (r2) {\textbf{Rule 2:\ Clifford suffix} \;$\Rightarrow$\; \textbf{1 circuit}};
-  \end{tikzpicture}
+      rule/.style={draw, rounded corners=5pt, line width=1.3pt, text width=6.4cm, inner xsep=9pt, inner ysep=3.5pt, align=center}]
+    \node[rule, draw=zero, fill=zero!10] (r1) {%
+      {\large\bfseries\textcolor{zero!80!black}{Rule 1: Commuting suffix}}\\[3pt]
+      {\small rest of the circuit commutes with the gate or with $H_f$}\\[4pt]
+      {\Large\bfseries 2 $\to$ 0 or 1 circuit}};
+    \node[rule, draw=me, fill=me!10, right=0.6cm of r1] (r2) {%
+      {\large\bfseries\textcolor{me}{Rule 2: Clifford suffix}}\\[3pt]
+      {\small rest of the circuit is \mbox{Clifford} ($H$, $S$, CNOT, $CZ$, \dots)}\\[4pt]
+      {\Large\bfseries 2 $\to$ 1 circuit}};
+  \end{tikzpicture}\\[0pt]
+  {\small Next, we derive both rules. Some results are already partially known from}\\[-1pt]
+  \refs{Mitarai+ 2018; Schuld+ 2019; Wierichs+ 2022; Hubregtsen+ 2022; Gottesman 1998}
 \end{frame}
 \note{
-[3:15, 55 s] Parametric quantum circuits are often presented in the context of real-world problems in logistics, scheduling, network design, MaxCut, or 3-SAT—combinatorial optimization problems (Lucas 2014, Glover et al. 2019, Abbas et al. 2024).
-In all of these cases, the cost Hamiltonian $H_f$ has a very special structure: it is \emph{diagonal} in the computational basis, with each bit string's classical cost $f(x)$ sitting on the diagonal—meaning $H_f$ is built purely from Pauli-$Z$ terms.
-(click) Given this structure, it is well worth asking what happens to the commutator gradient. Next, we derive two exact rules—Commuting suffix (0 or 1 circuit) and Clifford suffix (1 circuit)—that significantly reduce measurements compared to naively applying the parameter-shift rule.
+[3:15, 45 s] Combinatorial problems like MaxCut and 3-SAT (Lucas 2014, Glover et al. 2019, Abbas et al. 2024) share one special property: the cost Hamiltonian $H_f$ is \emph{diagonal}, built only from Pauli-$Z$ terms. That is all we need from it.
+(click) This structure gives two exact rules. Rule 1: if the rest of the circuit commutes, the gradient costs 0 or 1 circuit instead of 2. Rule 2: if the rest of the circuit is Clifford, it costs 1 circuit instead of 2.
+Next we derive both rules. Some results are already partially known: the parameter-shift identity (Mitarai et al. 2018, Schuld et al. 2019), general and single-component shift rules (Wierichs et al. 2022, Hubregtsen et al. 2022), and classical simulation of Clifford circuits (Gottesman 1998).
 }
 
 % ---------------------------------------------------------------- 6 rule 1: commuting suffix (3b1b arrow derivation)
@@ -349,6 +363,18 @@ In all of these cases, the cost Hamiltonian $H_f$ has a very special structure: 
       \node[tok] at (th) {$\displaystyle H_f$};
       \node[tok, fill=one!24, draw=one!75!black, line width=0.6pt] at (tu) {$\displaystyle U_{>j}$};
     }
+
+    % ---- what is U_{>j}: schematic (moved here from the gradient-formula slide) ----
+    \begin{scope}[shift={(4.45, 4.45)}, scale=0.62, transform shape]
+      \draw[wire] (-0.25,0) -- (5.55,0);
+      \node[hl] (gj) at (0.85,0) {$R_V(\theta_j)$};
+      \node[below=1.5pt of gj, font=\scriptsize\bfseries, text=me] {gate $j$};
+      \draw[decorate,decoration={brace,amplitude=5pt}] (1.75,0.52) -- (5.25,0.52)
+        node[midway,above=4pt,font=\footnotesize]{suffix $U_{>j}$, then $H_f$};
+      \node[gate] at (2.55,0) {$\cdots$};
+      \node[gate] at (3.85,0) {$\cdots$};
+      \meter{(5.85,0)}
+    \end{scope}
 
     % ---- Step 1 (<2->): V commutes with both U_{>j} and H_f -> 0 circuits ----
     \uncover<2->{
@@ -438,143 +464,65 @@ Starting at the top: $\frac{i}{2}\langle [V, U_{>j}^\dagger H_f U_{>j}] \rangle$
 \begin{frame}{Rule 2: Clifford suffix \;$\Rightarrow$\; 1 circuit}
   \centering
   \vspace{-3mm}
-  \begin{tikzpicture}[scale=0.87, transform shape,
-      eq/.style={inner sep=1pt, outer sep=0pt, font=\normalsize},
-      tok/.style={eq, rounded corners=2pt, inner xsep=2pt, inner ysep=1.2pt},
-      alabel/.style={font=\scriptsize, text=softgray, align=left}]
-
-    % ---- Top-right mini-circuit ----
-    \begin{scope}[shift={(2.35, 4.58)}]
-      \draw[draw=navy!25, fill=white, rounded corners=3.5pt, line width=0.7pt]
-        (0.0, -0.50) rectangle (4.85, 1.04);
-      \foreach \y in {0.06, 0.54} \draw[wire] (0.24, \y) -- (4.30, \y);
-      \node[hl, minimum width=0.86cm, minimum height=0.38cm, font=\scriptsize] at (0.90, 0.54) {$R_V(\theta)$};
-      \draw[me, dashed, line width=0.9pt] (1.62, -0.10) -- (1.62, 0.76);
-      \node[font=\scriptsize\bfseries, text=me, anchor=south] at (1.62, 0.72) {$\ket{\phi_j(\theta)}$};
-      \node[draw=me!80, fill=me!14, rounded corners=2.5pt, line width=0.85pt,
-            minimum width=0.92cm, minimum height=0.72cm, align=center, font=\scriptsize]
-        at (2.52, 0.30) {$\mathbf{C_{>j}}$\\[-2pt]{\tiny\color{softgray}Clifford}};
-      \foreach \y in {0.06, 0.54} {
-        \begin{scope}[shift={(3.78, \y)}, scale=0.56]
-          \draw[fill=white] (-0.35,-0.3) rectangle (0.35,0.3);
-          \draw (-0.22,-0.15) arc (160:20:0.235);
-          \draw[-{Stealth[length=2.3pt]}] (0,-0.2) -- ++(55:0.4);
-        \end{scope}
-      }
-      \node[font=\scriptsize, text=navy!85] at (2.42, -0.28)
-        {measure $H_f = \sum\nolimits_\ell h_\ell P_\ell$ \;{\color{softgray}($Z$-only)}};
+  \begin{tikzpicture}[
+      stp/.style={draw, rounded corners=5pt, line width=1.1pt, text width=4.15cm, minimum height=3.45cm, font=\small,
+                   align=flush left, inner xsep=6pt, inner ysep=6pt, anchor=north},
+      flow/.style={-{Stealth[length=6pt]}, line width=1.3pt, draw=softgray}]
+    % ---- the circuit: gate j, Clifford suffix C = U_{>j}, then H_f ----
+    \begin{scope}[shift={(-2.9, 0)}, scale=0.8, transform shape]
+      \draw[wire] (-0.25,0) -- (6.35,0);
+      \node[hl] (gj) at (0.85,0) {$R_V(\theta_j)$};
+      \node[below=1.5pt of gj, font=\scriptsize\bfseries, text=me] {gate $j$};
+      \node[draw=navy!70, fill=navy!8, rounded corners=2pt, minimum width=3.1cm, minimum height=0.62cm, font=\small] (cb) at (3.65,0)
+        {$U_{>j} = C$ \;{\scriptsize\color{softgray}($H$, $S$, CNOT, $CZ$, \dots)}};
+      \draw[decorate,decoration={brace,amplitude=5pt}] (2.1,0.45) -- (5.2,0.45)
+        node[midway,above=4pt,font=\footnotesize]{suffix is \textbf{Clifford}};
+      \meter{(6.0,0)}
+      \node[font=\footnotesize, anchor=west] at (6.45,0) {$H_f$};
     \end{scope}
 
-    % ---- Row 0 (<1->): Start from exact commutator in state |\phi_j(\theta)> ----
-    \node[eq, anchor=base west] (r0a) at (-6.85, 4.58) {$\displaystyle \frac{\partial F}{\partial\theta} = \frac{i}{2}\bra{\phi_j(\theta)}\Big[\,$};
-    \node[tok, base right=0.5pt of r0a] (r0v) {$\displaystyle V$};
-    \node[eq, base right=0.5pt of r0v] (r0c) {$\displaystyle ,\; $};
-    \node[tok, base right=0.5pt of r0c] (r0h) {$\displaystyle C_{>j}^\dagger H_f\, C_{>j}$};
-    \node[eq, base right=0.5pt of r0h] (r0b) {$\displaystyle \,\Big]\ket{\phi_j(\theta)}$};
-    \node[draw=navy!75, fill=navy!4, rounded corners=4pt, line width=0.95pt,
-          inner xsep=6pt, inner ysep=3.5pt, fit=(r0a)(r0v)(r0c)(r0h)(r0b)] (topbox) {};
-    \node[eq] at (r0a) {$\displaystyle \frac{\partial F}{\partial\theta} = \frac{i}{2}\bra{\phi_j(\theta)}\Big[\,$};
-    \node[tok, text=me] at (r0v) {$\displaystyle V$};
-    \node[eq] at (r0c) {$\displaystyle ,\; $};
-    \only<1>{\node[tok] at (r0h) {$\displaystyle C_{>j}^\dagger H_f\, C_{>j}$};}
-    \only<2->{\node[tok, fill=me!16, draw=me!75, line width=0.55pt] at (r0h) {$\displaystyle C_{>j}^\dagger H_f\, C_{>j}$};}
-    \node[eq] at (r0b) {$\displaystyle \,\Big]\ket{\phi_j(\theta)}$};
-
-    % ---- Row 1 (<2->): Clifford maps each Z-term P_\ell to a single Pauli \tilde{P}_\ell ----
+    \node[font=\scriptsize, text=gray, anchor=west] at (3.6,0) {[Gottesman 1998; Wierichs+ 2022]};
+    % ---- step 1: first thought ----
     \uncover<2->{
-      \node[eq, anchor=base west] (r1a) at (-6.85, 3.04) {$\displaystyle = \frac{i}{2}\sum_\ell h_\ell \bra{\phi_j(\theta)}\Big[\,$};
-      \node[tok, base right=0.5pt of r1a] (r1v) {$\displaystyle V$};
-      \node[eq, base right=0.5pt of r1v] (r1c) {$\displaystyle ,\; $};
-      \node[tok, base right=0.5pt of r1c] (r1p) {$\displaystyle \widetilde{P}_\ell$};
-      \node[eq, base right=0.5pt of r1p] (r1b) {$\displaystyle \,\Big]\ket{\phi_j(\theta)}$};
-      \node[draw=navy!55, fill=navy!3, rounded corners=4pt, line width=0.85pt,
-            inner xsep=6pt, inner ysep=3pt, fit=(r1a)(r1v)(r1c)(r1p)(r1b)] (s1box) {};
-      \node[eq] at (r1a) {$\displaystyle = \frac{i}{2}\sum_\ell h_\ell \bra{\phi_j(\theta)}\Big[\,$};
-      \only<2>{\node[tok, text=me] at (r1v) {$\displaystyle V$};}
-      \only<3->{\node[tok, fill=one!24, draw=one!75!black, line width=0.55pt] at (r1v) {$\displaystyle V$};}
-      \node[eq] at (r1c) {$\displaystyle ,\; $};
-      \node[tok, fill=me!16, draw=me!75, line width=0.55pt] at (r1p) {$\displaystyle \widetilde{P}_\ell$};
-      \node[eq] at (r1b) {$\displaystyle \,\Big]\ket{\phi_j(\theta)}$};
-
-      \draw[-{Stealth[length=5pt]}, me, line width=1.1pt]
-        ([xshift=0.95cm]topbox.south west) -- ([xshift=0.95cm]topbox.south west |- s1box.north)
-        node[midway, right=5pt, alabel] {Clifford: each $P_\ell \mapsto$ one Pauli $\widetilde{P}_\ell = C_{>j}^\dagger P_\ell C_{>j}$};
+    \node[stp, draw=navy!60, fill=navy!3] (s1) at (-4.85,-0.8) {%
+      {\normalsize\bfseries\color{navy} 1.\ First thought: remove $C$}\\[3pt]
+      Cliffords are classically simulable, so push $C$ into the observable:\\[2pt]
+      \hspace*{3mm}$H_f \to \widetilde{H}_f = C^\dagger H_f\, C$\\[2pt]
+      \textcolor{red!70!black}{but $\widetilde{H}_f$ has $X$/$Y$ strings $\Rightarrow$ more measurement groups.}};
     }
-
-    % ---- Row 2 (<3->): Same shift trick as Rule 1 (keep anticommuting \ell \in A_C(V)) ----
+    % ---- step 2: check with rule 1 ----
     \uncover<3->{
-      \node[eq, anchor=base west] (r2a) at (-6.85, 1.38) {$\displaystyle = \sum_{\ell \in A_C(V)} h_\ell\,$};
-      \node[tok, base right=0.5pt of r2a] (r2bra) {$\displaystyle \bra{\phi_j(\theta+\tfrac\pi2)}$};
-      \node[tok, base right=1pt of r2bra] (r2cd) {$\displaystyle C_{>j}^\dagger$};
-      \node[eq, base right=1pt of r2cd] (r2p) {$\displaystyle P_\ell$};
-      \node[tok, base right=1pt of r2p] (r2c) {$\displaystyle C_{>j}$};
-      \node[tok, base right=1pt of r2c] (r2ket) {$\displaystyle \ket{\phi_j(\theta+\tfrac\pi2)}$};
-      \node[draw=navy!55, fill=navy!3, rounded corners=4pt, line width=0.85pt,
-            inner xsep=6pt, inner ysep=3.5pt, fit=(r2a)(r2bra)(r2cd)(r2p)(r2c)(r2ket)] (s2box) {};
-      \node[eq] at (r2a) {$\displaystyle = \sum_{\ell \in A_C(V)} h_\ell\,$};
-      \node[tok] at (r2bra) {$\displaystyle \bra{\phi_j(\theta+\tfrac\pi2)}$};
-      \node[eq] at (r2p) {$\displaystyle P_\ell$};
-      \node[tok] at (r2ket) {$\displaystyle \ket{\phi_j(\theta+\tfrac\pi2)}$};
-      \only<3>{
-        \node[tok] at (r2cd) {$\displaystyle C_{>j}^\dagger$};
-        \node[tok] at (r2c) {$\displaystyle C_{>j}$};
-      }
-      \only<4->{
-        \node[tok, fill=me!18, draw=me!80, line width=0.55pt] at (r2cd) {$\displaystyle C_{>j}^\dagger$};
-        \node[tok, fill=me!18, draw=me!80, line width=0.55pt] at (r2c) {$\displaystyle C_{>j}$};
-      }
-
-      \draw[-{Stealth[length=5pt]}, one!75!black, line width=1.1pt]
-        ([xshift=0.95cm]topbox.south west |- s1box.south) -- ([xshift=0.95cm]topbox.south west |- s2box.north)
-        node[midway, right=5pt, alabel] {apply Rule~1 shift trick \& plug back $\widetilde{P}_\ell = C_{>j}^\dagger P_\ell C_{>j}$};
-
-      % Explicit breakdown of the Row 1 -> Row 2 algebra cleanly stacked below the mini-circuit!
-      \node[draw=one!80!black, fill=one!10, rounded corners=4pt, line width=0.9pt,
-            text width=4.60cm, inner xsep=6.5pt, inner ysep=4pt, align=left, anchor=north west]
-        (stepbox) at (2.35, 3.86) {%
-          \raggedright{\scriptsize\bfseries\textcolor{one!65!black}{What happens in this step?}}\\[1.5pt]
-          {\scriptsize 1.\ $[V,\widetilde{P}_\ell]=0$ drops out (commuting).}\\[1.5pt]
-          {\scriptsize 2.\ Anticommuting $\ell{\in}A_C(V)$:\\[-1pt]
-            \hspace*{1.5mm}$\tfrac{i}{2}[V,\widetilde{P}_\ell]=iV\widetilde{P}_\ell=R_V(\tfrac\pi2)^\dagger \widetilde{P}_\ell R_V(\tfrac\pi2)$.}\\[1.5pt]
-          {\scriptsize 3.\ Shift $\ket{\phi_j(\theta)}\!\to\!\ket{\phi_j(\theta{+}\tfrac\pi2)}$; $\widetilde{P}_\ell{=}C_{>j}^\dagger P_\ell C_{>j}$.}%
-        };
+    \node[stp, draw=one!80!black, fill=one!10] (s2) at (0,-0.8) {%
+      {\normalsize\bfseries\color{one!65!black} 2.\ Only check $\widetilde{H}_f$} {\scriptsize\color{softgray}(CPU)}\\[3pt]
+      Rule 1 on $\widetilde{H}_f$:\\[3pt]
+      $[V,\widetilde{H}_f]=0$ $\Rightarrow$ gradient \textcolor{zero}{\textbf{0}}\\[2pt]
+      \hspace*{3mm}$\Rightarrow$ \textcolor{zero}{\textbf{0 circuits}}\\[3pt]
+      otherwise: do \textbf{not} measure $\widetilde{H}_f$\,\dots};
     }
-
-    % ---- Row 3 (<4->): Move C_{>j} back into the circuit -> 1 shifted circuit in {0,1} basis ----
+    % ---- step 3: keep C ----
     \uncover<4->{
-      \draw[-{Stealth[length=4pt]}, me, line width=0.95pt]
-        (r2cd.north) to[out=120, in=55] ([xshift=0.15cm]r2bra.north);
-      \draw[-{Stealth[length=4pt]}, me, line width=0.95pt]
-        (r2c.north) to[out=60, in=125] ([xshift=-0.15cm]r2ket.north);
-
-      \node[draw=me, fill=me!10, rounded corners=4pt, line width=1pt,
-            inner xsep=7pt, inner ysep=5pt, align=center, anchor=north west]
-        (resbox) at (-7.08, 0.16) {%
-          {\normalsize $\displaystyle \frac{\partial F}{\partial\theta} = \bra{\textcolor{me}{C_{>j}}\phi_j(\theta{+}\tfrac\pi2)}\textcolor{me}{H_{A_C(V)}}\ket{\textcolor{me}{C_{>j}}\phi_j(\theta{+}\tfrac\pi2)}$}%
-        };
-
-      \draw[-{Stealth[length=5pt]}, me, line width=1.1pt]
-        ([xshift=0.95cm]topbox.south west |- s2box.south) -- ([xshift=0.95cm]topbox.south west |- resbox.north)
-        node[midway, right=5pt, alabel, text=me] {move $C_{>j}$ back onto state};
-
-      % Single clean consequence box left-aligned directly under stepbox!
-      \node[draw=me, fill=me!9, rounded corners=4pt, line width=0.95pt,
-            text width=4.60cm, inner xsep=6.5pt, inner ysep=4pt, align=left, anchor=north west]
-        (conseq) at ([yshift=-0.22cm]stepbox.south west) {%
-          \raggedright{\small\bfseries\textcolor{me}{Consequence}}\\[2pt]
-          {\footnotesize $\Rightarrow$ \textbf{1 shifted circuit} at $\theta{+}\tfrac\pi2$ in $\{0,1\}$ instead of 2 {\color{softgray}(0 if $A_C(V){=}\emptyset$)}.}\\[2.5pt]
-          \refs{Wierichs+ 2022; Hubregtsen+ 2022}%
-        };
+    \node[stp, draw=me, fill=me!8] (s3) at (4.85,-0.8) {%
+      {\normalsize\bfseries\color{me} 3.\ \dots\ keep $C$ in the circuit}\\[3pt]
+      observable stays $H_f$ (all $Z$);\\[2pt]
+      still provably \textbf{1 measurement}: run once at $\theta_j{+}\tfrac\pi2$.\\[2pt]
+      {\scriptsize\color{softgray}(math: see paper)}};
     }
   \end{tikzpicture}
+
+  \vspace{2mm}
+  \uncover<4->{%
+  \begin{tikzpicture}
+    \node[draw=me, fill=me!10, rounded corners=4pt, line width=1pt, inner xsep=10pt, inner ysep=4pt, align=center] {%
+      {\large\bfseries\textcolor{me}{Remove $C$ to check, keep $C$ to measure:}} \;{\large\bfseries 2 $\to$ 1 circuit}\\[1pt]
+      {\footnotesize\color{softgray} 0 circuits if $\widetilde{H}_f$ commutes with $V$; same observable $H_f$, no extra measurement groups otherwise.}};
+  \end{tikzpicture}}
 \end{frame}
 \note{
-[6:15, 1:20] Rule 2 handles suffixes that do \emph{not} commute with $H_f$, but form a Clifford suffix $C_{>j}$—for example built from Hadamard, $S$, $\mathrm{CNOT}$, $CZ$, or rotations at $\pi/2$ multiples.
-Look at the mini-circuit on the top right: $\ket{\phi_j(\theta)}$ is the quantum state right after $R_V(\theta)$ and right before $C_{>j}$, and we measure $H_f = \sum_\ell h_\ell P_\ell$.
-(click) Expand $H_f$: because $C_{>j}$ is Clifford, each Pauli-$Z$ term $P_\ell$ conjugates to a \emph{single} Pauli string $\widetilde{P}_\ell = C_{>j}^\dagger P_\ell C_{>j}$.
-(click) Apply the exact same Rule 1 shift trick: commuting terms vanish, and anticommuting terms $\ell \in A_C(V)$ absorb $iV$ into a $+\pi/2$ shift on $\ket{\phi_j}$.
-(click) Finally, move $C_{>j}^\dagger$ and $C_{>j}$ back onto the state—meaning we keep $C_{>j}$ \emph{inside} the quantum circuit! Because $C_{>j}$ stays in the circuit, the remaining observable $H_{A_C(V)}$ stays pure Pauli-$Z$, so we run \emph{one} shifted circuit at $\theta + \pi/2$ in the $\{0,1\}$ basis instead of two shifts (or 0 if $A_C(V)$ is empty).
-Now, how can we check both rules classically without touching a $2^n \times 2^n$ matrix?
+[6:15, 1:10] Rule 2: the rest of the circuit after gate $j$ does not commute with $H_f$, but it is a Clifford block $C$: Hadamards, $S$ gates, CNOTs, $CZ$s.
+(click) First thought: Cliffords are classically simulable, so why not just remove $C$ and push it into the observable? Then our rotation is the last gate. But that changes the observable from $H_f$ to $\widetilde{H}_f = C^\dagger H_f C$, which has $X$ and $Y$ strings, so it can need more measurement groups. We might not want that.
+(click) So we use $\widetilde{H}_f$ only to check, on the CPU. That is exactly the Rule 1 situation: if $V$ commutes with $\widetilde{H}_f$, the gradient is zero and we run nothing.
+(click) If it does not commute, we do not measure $\widetilde{H}_f$. We leave $C$ in the circuit. Then the observable is still $H_f$, all $Z$, and we can prove that one shifted circuit at $\theta+\pi/2$ is enough; the math is in the paper. Yeahy: remove $C$ to check, keep $C$ to measure. One circuit instead of two.
+Now, how expensive are these checks?
 }
 
 % ---------------------------------------------------------------- 8 rules can be classically checked
@@ -599,17 +547,17 @@ Now, how can we check both rules classically without touching a $2^n \times 2^n$
         row/.style={draw, rounded corners=4pt, line width=0.9pt, text width=13.2cm,
                     inner xsep=9pt, inner ysep=6.5pt, align=left}]
       \node[row, draw=zero, fill=zero!7] (c1) {%
-        \begin{minipage}[c]{3.45cm}\raggedright\small\bfseries\textcolor{zero}{1.\ $[V,\, H_f] = 0$?}\end{minipage}\hfill
+        \begin{minipage}[c]{3.45cm}\raggedright\small\bfseries\textcolor{zero!80!black}{Rule 1:}\ \textcolor{zero}{$[V,\, H_f] = 0$?}\end{minipage}\hfill
         \begin{minipage}[c]{7.25cm}\raggedright\small Compare $V$ with $m$ $Z$-terms (or \textbf{$O(1)$} via active qubits).\end{minipage}\hfill
         \begin{minipage}[c]{2.15cm}\centering{\small\bfseries\textcolor{zero}{$O(m)$ / $O(1)$}}\\[-1pt]{\scriptsize\color{softgray}precomputed}\end{minipage}%
       };
-      \node[row, draw=one!80!black, fill=one!10, below=7pt of c1] (c2) {%
-        \begin{minipage}[c]{3.45cm}\raggedright\small\bfseries\textcolor{one!65!black}{2.\ $[V,\, U_{>j}] = 0$ or\\[-1pt]\hspace*{3.4mm}$[H_f,\, U_{>j}] = 0$?}\end{minipage}\hfill
+      \node[row, draw=zero, fill=zero!7, below=7pt of c1] (c2) {%
+        \begin{minipage}[c]{3.45cm}\raggedright\small\bfseries\textcolor{zero!80!black}{Rule 1:}\ \textcolor{zero}{$[V,\, U_{>j}] = 0$ or\\[-1pt]$[H_f,\, U_{>j}] = 0$?}\end{minipage}\hfill
         \begin{minipage}[c]{7.25cm}\raggedright\small Scan $\le L$ suffix gates against $V$ or $H_f$.\end{minipage}\hfill
-        \begin{minipage}[c]{2.15cm}\centering{\small\bfseries\textcolor{one!65!black}{$O(L)$--$O(mL)$}}\\[-1pt]{\scriptsize\color{softgray}sufficient check}\end{minipage}%
+        \begin{minipage}[c]{2.15cm}\centering{\small\bfseries\textcolor{zero}{$O(L)$--$O(mL)$}}\\[-1pt]{\scriptsize\color{softgray}sufficient check}\end{minipage}%
       };
       \node[row, draw=me, fill=me!8, below=7pt of c2] (c3) {%
-        \begin{minipage}[c]{3.45cm}\raggedright\small\bfseries\textcolor{me}{3.\ $U_{>j}$ Clifford?}\end{minipage}\hfill
+        \begin{minipage}[c]{3.45cm}\raggedright\small\bfseries\textcolor{me!80!black}{Rule 2:}\ \textcolor{me}{$U_{>j}$ Clifford?}\end{minipage}\hfill
         \begin{minipage}[c]{7.25cm}\raggedright\small Check Clifford gates; track $m$ $Z$-terms (\textbf{Gottesman--Knill}).\end{minipage}\hfill
         \begin{minipage}[c]{2.15cm}\centering{\small\bfseries\textcolor{me}{$O(m \cdot L)$}}\\[-1pt]{\scriptsize\color{softgray}Gottesman--Knill}\end{minipage}%
       };
@@ -627,87 +575,61 @@ Now, where do these commuting suffixes show up constantly?
 \begin{frame}{Application to Architecture Search (DQAS)}
   \centering
   \vspace{-1.5mm}
-  \begin{overlayarea}{\textwidth}{4.55cm}
-    \only<1>{%
-      {\small Recall standard VQE (Slide~1): \textbf{fixed} circuit layout, optimize only angles $\theta$ for MaxCut.}\\[4mm]
-      \centering
-      \begin{tikzpicture}[scale=0.88, transform shape,
-          v0/.style={circle, draw=me, fill=me!20, line width=1pt, minimum size=0.56cm, inner sep=0pt, font=\small\bfseries},
-          v1/.style={circle, draw=one!85!black, fill=one!30, line width=1pt, minimum size=0.56cm, inner sep=0pt, font=\small\bfseries}]
-        % Left: 4-node MaxCut graph
-        \node[v0] (n1) at (0.0, 1.35) {$0$};
-        \node[v1] (n2) at (1.5, 1.35) {$1$};
-        \node[v0] (n3) at (0.0, 0.00) {$0$};
-        \node[v1] (n4) at (1.5, 0.00) {$1$};
-        \draw[black!75, line width=0.9pt] (n1) -- (n2) -- (n4) -- (n3) -- (n1);
-        \draw[black!75, line width=0.9pt] (n2) -- (n3);
-        \draw[warn, dashed, line width=1pt] (0.75, 1.75) -- (0.75, -0.40);
-        \node[font=\small\bfseries, align=center] at (0.75, -0.82) {1.\ MaxCut problem};
+  {\small Recall standard VQE (Slide~1): \textbf{fixed} circuit layout, optimize only angles $\theta$ for MaxCut.}\\[4mm]
+  \begin{tikzpicture}[scale=0.88, transform shape,
+      v0/.style={circle, draw=me, fill=me!20, line width=1pt, minimum size=0.56cm, inner sep=0pt, font=\small\bfseries},
+      v1/.style={circle, draw=one!85!black, fill=one!30, line width=1pt, minimum size=0.56cm, inner sep=0pt, font=\small\bfseries}]
+    % Left: 4-node MaxCut graph
+    \node[v0] (n1) at (0.0, 1.35) {$0$};
+    \node[v1] (n2) at (1.5, 1.35) {$1$};
+    \node[v0] (n3) at (0.0, 0.00) {$0$};
+    \node[v1] (n4) at (1.5, 0.00) {$1$};
+    \draw[black!75, line width=0.9pt] (n1) -- (n2) -- (n4) -- (n3) -- (n1);
+    \draw[black!75, line width=0.9pt] (n2) -- (n3);
+    \draw[warn, dashed, line width=1pt] (0.75, 1.75) -- (0.75, -0.40);
+    \node[font=\small\bfseries, align=center] at (0.75, -0.82) {1.\ MaxCut problem};
 
-        \draw[-{Stealth}, thick, black!70] (2.15, 0.68) -- (2.95, 0.68);
+    \draw[-{Stealth}, thick, black!70] (2.15, 0.68) -- (2.95, 0.68);
 
-        % Middle: fixed parameterized circuit highlighted
-        \begin{scope}[shift={(3.25, -0.12)}]
-          \draw[draw=warn!70, fill=warn!5, dashed, rounded corners=5pt, line width=1pt]
-            (-0.18, -0.35) rectangle (4.05, 1.92);
-          \foreach \y in {0, 0.52, 1.04, 1.56} \draw[wire] (0,\y) -- (3.35,\y);
-          \node[gate, minimum width=0.72cm, minimum height=0.42cm, font=\scriptsize] at (0.75, 1.56) {$R_y(\theta_1)$};
-          \node[gate, minimum width=0.72cm, minimum height=0.42cm, font=\scriptsize] at (0.75, 0.52) {$R_x(\theta_2)$};
-          \fill (1.65, 1.56) circle (1.8pt); \fill (1.65, 1.04) circle (1.8pt); \draw (1.65, 1.04) -- (1.65, 1.56);
-          \fill (1.95, 0.52) circle (1.8pt); \fill (1.95, 0.00) circle (1.8pt); \draw (1.95, 0.00) -- (1.95, 0.52);
-          \node[gate, minimum width=0.72cm, minimum height=0.42cm, font=\scriptsize] at (2.65, 1.04) {$R_z(\theta_3)$};
-          \node[gate, minimum width=0.72cm, minimum height=0.42cm, font=\scriptsize] at (2.65, 0.00) {$R_y(\theta_4)$};
-          \foreach \y in {0, 0.52, 1.04, 1.56} {
-            \begin{scope}[shift={(3.60, \y)}, scale=0.68]
-              \draw[fill=white] (-0.35,-0.3) rectangle (0.35,0.3);
-              \draw (-0.22,-0.15) arc (160:20:0.235);
-              \draw[-{Stealth[length=2.5pt]}] (0,-0.2) -- ++(55:0.4);
-            \end{scope}
-          }
-          \node[font=\small\bfseries, text=warn, align=center] at (1.92, -0.70) {2.\ Fixed circuit layout};
-          \node[font=\scriptsize, color=gray, align=center] at (1.92, -1.04) {hand-picked ansatz};
+    % Middle: fixed parameterized circuit highlighted
+    \begin{scope}[shift={(3.25, -0.12)}]
+      \draw[draw=warn!70, fill=warn!5, dashed, rounded corners=5pt, line width=1pt]
+        (-0.18, -0.35) rectangle (4.05, 1.92);
+      \foreach \y in {0, 0.52, 1.04, 1.56} \draw[wire] (0,\y) -- (3.35,\y);
+      \node[gate, minimum width=0.72cm, minimum height=0.42cm, font=\scriptsize] at (0.75, 1.56) {$R_y(\theta_1)$};
+      \node[gate, minimum width=0.72cm, minimum height=0.42cm, font=\scriptsize] at (0.75, 0.52) {$R_x(\theta_2)$};
+      \fill (1.65, 1.56) circle (1.8pt); \fill (1.65, 1.04) circle (1.8pt); \draw (1.65, 1.04) -- (1.65, 1.56);
+      \fill (1.95, 0.52) circle (1.8pt); \fill (1.95, 0.00) circle (1.8pt); \draw (1.95, 0.00) -- (1.95, 0.52);
+      \node[gate, minimum width=0.72cm, minimum height=0.42cm, font=\scriptsize] at (2.65, 1.04) {$R_z(\theta_3)$};
+      \node[gate, minimum width=0.72cm, minimum height=0.42cm, font=\scriptsize] at (2.65, 0.00) {$R_y(\theta_4)$};
+      \foreach \y in {0, 0.52, 1.04, 1.56} {
+        \begin{scope}[shift={(3.60, \y)}, scale=0.68]
+          \draw[fill=white] (-0.35,-0.3) rectangle (0.35,0.3);
+          \draw (-0.22,-0.15) arc (160:20:0.235);
+          \draw[-{Stealth[length=2.5pt]}] (0,-0.2) -- ++(55:0.4);
         \end{scope}
+      }
+      \node[font=\small\bfseries, text=warn, align=center] at (1.92, -0.70) {2.\ Fixed circuit layout};
+      \node[font=\scriptsize, color=gray, align=center] at (1.92, -1.04) {hand-picked ansatz};
+    \end{scope}
 
-        \draw[-{Stealth}, thick, black!70] (7.45, 0.68) -- (8.25, 0.68);
+    \draw[-{Stealth}, thick, black!70] (7.45, 0.68) -- (8.25, 0.68);
 
-        \node[draw=me, fill=me!10, rounded corners, minimum width=2.45cm, minimum height=1.55cm, align=center, font=\small] (out) at (9.65, 0.68)
-          {\texttt{0110}, \texttt{1001}, \dots\\[3pt]\scriptsize score cuts \&\\[1pt]\scriptsize update angles $\theta$};
-        \node[font=\small\bfseries, align=center] at (9.65, -0.82) {3.\ Classical optimizer};
-        \draw[-{Stealth[length=5.5pt]}, thick, me, rounded corners=4pt]
-          (out.north) -- (9.65, 2.25) -- (5.10, 2.25) node[midway, above=2pt, font=\scriptsize\bfseries, text=me] {update $\theta$} -- (5.10, 1.82);
-      \end{tikzpicture}%
-    }
-    \only<2->{%
-      {\small Drop the \textbf{fixed circuit}: let each slot sample from a \textcolor{me}{\textbf{learned distribution $p_\phi(\text{gate})$}}!}\\[3.5mm]
-      \centering
-      \begin{tikzpicture}[scale=0.88, transform shape]
-        \foreach \y in {0,0.7,1.4} \draw[wire] (-0.3,\y) -- (8.6,\y);
-        \foreach \i in {0,...,5} {
-          \node[draw=me, dashed, rounded corners, minimum width=1.1cm, minimum height=2.2cm] at (\i*1.4+0.6,0.7) {};
-          \node[font=\Large\color{me}] at (\i*1.4+0.6,0.7) {?};
-        }
-        \meter{(9.0,1.4)} \meter{(9.0,0.7)} \meter{(9.0,0.0)}
-        \node[font=\small] at (4.1,-0.88) {each slot draws a gate from \textcolor{me}{\textbf{$p_\phi(\text{gate})$}} over $\{R_x, R_y, R_z, CZ\}$};
-      \end{tikzpicture}\\[2mm]
-      {\small \textbf{DQAS} jointly trains layout $\phi$ and angles $\theta$ (no hand-picked ansatz). \refs{Zhang+ 2022}}%
-    }
-  \end{overlayarea}
+    \node[draw=me, fill=me!10, rounded corners, minimum width=2.45cm, minimum height=1.55cm, align=center, font=\small] (out) at (9.65, 0.68)
+      {\texttt{0110}, \texttt{1001}, \dots\\[3pt]\scriptsize score cuts \&\\[1pt]\scriptsize update angles $\theta$};
+    \node[font=\small\bfseries, align=center] at (9.65, -0.82) {3.\ Classical optimizer};
+    \draw[-{Stealth[length=5.5pt]}, thick, me, rounded corners=4pt]
+      (out.north) -- (9.65, 2.25) -- (5.10, 2.25) node[midway, above=2pt, font=\scriptsize\bfseries, text=me] {update $\theta$} -- (5.10, 1.82);
+  \end{tikzpicture}
 
-  \vspace{2mm}
-  \uncover<3->{%
-    {\footnotesize\bfseries\color{softgray} Architecture search \& non-fixed VQE variants:}\\[3pt]
-    \begin{tikzpicture}[scale=0.83, transform shape, every node/.style={font=\small, align=center, rounded corners, inner sep=4pt}]
-      \node[fill=gray!12] (a) {Structure opt.\\[-1pt]\refs{Ostaszewski+ 2021}};
-      \node[fill=gray!12, right=0.3cm of a] (b) {ADAPT-VQE: greedy growth\\[-1pt]\refs{Grimsley+ 2019; Tang+ 2021}};
-      \node[fill=gray!12, right=0.3cm of b] (c) {QAS / QuantumNAS\\[-1pt]\refs{Du+ 2022; Wang+ 2022}};
-      \node[fill=me!15, right=0.3cm of c] (d) {\textbf{DQAS}, QuantumDARTS\\[-1pt]\refs{Zhang+ 2022; Wu+ 2023}};
-    \end{tikzpicture}%
-  }
+  \vspace{2.5mm}
+  {\normalsize \textbf{DQAS} learns a \textcolor{me}{\textbf{probability distribution over gates}},\\[3pt]
+  allowing a \textcolor{me}{\textbf{non-fixed circuit layout}}. \refs{Zhang+ 2022}}
 \end{frame}
 \note{
 [7:55, 1:05] Look back at our Slide 1 setup: standard VQE assumed a \emph{fixed}, hand-picked circuit layout and only optimized angles $\theta$.
-(click) Now drop the fixed circuit! In Differentiable Quantum Architecture Search—DQAS (Zhang et al., 2022)—each slot is left open and draws a gate from a \emph{learned distribution} $p_\phi(\text{gate})$ over $\{R_x, R_y, R_z, CZ\}$, jointly training layout $\phi$ and angles $\theta$.
-(click) DQAS sits in a broader family of non-fixed-circuit VQE and architecture-search variants—from structure optimization and greedy ADAPT-VQE to QuantumNAS and QuantumDARTS.
+Differentiable Quantum Architecture Search, DQAS (Zhang et al., 2022), drops this: it learns a \emph{probability distribution over gates}, so the circuit layout is no longer fixed. Layout $\phi$ and angles $\theta$ are trained jointly.
+DQAS sits in a broader family of architecture-search methods: structure optimization, greedy ADAPT-VQE, QuantumNAS and QuantumDARTS.
 }
 
 % ---------------------------------------------------------------- 10 inner workings of DQAS
@@ -856,39 +778,40 @@ And an honest negative worth sharing: remember our Rule 2 Clifford derivation? W
 }
 
 % ---------------------------------------------------------------- 14 actionable
-\begin{frame}{Advice for your next project}
+\begin{frame}{Take-aways}
   \centering
-  \vspace{1.5mm}
-  {\huge\bfseries Do you really need to measure that gradient?}\\[5pt]
-  {\large\color{me} Before running hardware, check whether it commutes.}
-
-  \vspace{3.5mm}
-  \pause
-  {\large Works for any shot-based training with a diagonal cost:\\
-  QAOA-style circuits, ADAPT-style growth, other architecture search.}
-
-  \vspace{3mm}
-  \refs{complementary to Pauli grouping: Verteletskyi+ 2020, Zhao+ 2020, Huang+ 2021}
-
-  \vspace{4mm}
-  \pause
-  {\normalsize\color{gray} Open: dense / non-diagonal Hamiltonians, hardware noise,\\
-  and \textbf{gate pools designed for cheap gradients} (e.g., Clifford-friendly suffixes).}
+  \vspace{-4mm}
+  \begin{tikzpicture}[
+      tk/.style={draw, rounded corners=4pt, line width=1pt, text width=13.8cm, inner xsep=9pt, inner ysep=3.5pt, align=left}]
+    \node[tk, draw=navy!60, fill=navy!4] (t1) {%
+      {\normalsize\bfseries 1.\ Diagonal costs make many gradients cheap.}\\[1pt]
+      {\small \textcolor{zero!80!black}{\textbf{Rule 1}} commuting suffix: 2 $\to$ \textbf{0 or 1}.\quad
+      \textcolor{me}{\textbf{Rule 2}} Clifford suffix: 2 $\to$ \textbf{1}.\quad Exact, checked classically.}};
+    \node[tk, draw=me, fill=me!8, below=4pt of t1] (t2) {%
+      {\normalsize\bfseries 2.\ In architecture search this pays off big time.}\\[1pt]
+      {\small \textcolor{me}{\textbf{$\sim$40\% fewer gradient shots}}\\
+      $\Rightarrow$ ME-DQAS beats DQAS on \textcolor{me}{\textbf{200/200}} instances at the same 750k-shot budget.}};
+    \node[tk, draw=one!80!black, fill=one!10, below=4pt of t2] (t3) {%
+      {\normalsize\bfseries 3.\ Audit your own project.}\\[1pt]
+      {\small Works for any shot-based training with a diagonal cost (QAOA-style, ADAPT-style, other search).\\
+      Open: extend the rules to \textbf{non-diagonal Hamiltonians}.}};
+  \end{tikzpicture}
 \end{frame}
 \note{
-[13:25, 55 s] So on your next variational or architecture search project, ask our title question: do you really need to measure that gradient? Before sending shifted circuits to hardware, run a few lines of classical commutation checks—it is exact and free.
-(click) It works for any shot-based training loop with a diagonal cost, and complements Pauli grouping methods.
-(click) Open questions: non-diagonal Hamiltonians, hardware noise, and designing gate pools specifically so cheap 0- and 1-circuit (Clifford-friendly) gradients trigger by construction.
+[13:25, 55 s] Three things to take home.
+First: when the cost is diagonal, as in MaxCut or 3-SAT, many gradients are cheap. Rule 1 turns two circuits into zero or one, Rule 2 turns two into one, both exact and checked classically in a few lines.
+Second: in architecture search this pays off big time. About 40\% fewer gradient shots, and ME-DQAS beats DQAS on all 200 instances at the same budget.
+Third: audit your own project. This works for any shot-based training with a diagonal cost. The open problem: extending this to non-diagonal Hamiltonians.
 }
 
 % ---------------------------------------------------------------- 15 end
 \begin{frame}[plain]
   \centering
   \vspace{2mm}
-  {\Huge A third of the gradients were zero,\\[3pt] so we just stopped measuring them.}
+  {\Huge\color{fuchsia} One third of the gradients were zero,\\[3pt] so we stopped measuring them.}
 
   \vspace{4mm}
-  {\large\bfseries\textcolor{me}{Questions?}\; {\color{navy}Ask now, catch me later, or reach out:}}
+  {\large\bfseries\textcolor{aqua}{Questions?}\; {\color{navy}Ask now, catch me later, or reach out:}}
 
   \vspace{4mm}
   \begin{tabular}{cc}
